@@ -21,7 +21,6 @@ import 'package:enjoy_player/features/auth/application/auth_controller.dart';
 import 'package:enjoy_player/features/auth/domain/auth_platform_support.dart';
 import 'package:enjoy_player/features/auth/domain/auth_state.dart';
 import 'package:enjoy_player/features/auth/domain/auth_token_response.dart';
-import 'package:enjoy_player/features/auth/domain/local_profile.dart';
 import 'package:enjoy_player/features/auth/domain/avatar_pick_constraints.dart';
 import 'package:enjoy_player/features/auth/domain/update_profile_request.dart';
 import 'package:enjoy_player/features/auth/domain/user_profile.dart';
@@ -335,7 +334,6 @@ class AuthRepository {
 
     if (accessToken == null || accessToken.isEmpty) {
       await _tokenStore.clearCachedProfile();
-      if (kLocalOnlyBuild) return localProfileState();
       return const AuthSignedOut();
     }
 

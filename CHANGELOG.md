@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-11-06
+
+Android-only fork ("Enjoy Movie English") of Enjoy Player. No Enjoy account is
+required; AI features run against a user-supplied (BYOK) provider.
+
+### Fixed
+
+- **The update prompt never appeared**: the prompt host is mounted in
+  `MaterialApp.builder`, whose context sits above the router's Navigator, so
+  `Navigator.of` threw `Null check operator used on a null value` — the check
+  succeeded and the badge appeared, but the dialog never showed. The router now
+  exposes a root navigator key and the prompt opens through it.
+- **A 401 refresh loop in local mode**: with no account server, a 401 triggered
+  the token-refresh callback, which failed, invalidated `AuthCtrl` and rebuilt
+  the session database — roughly every six seconds. Local builds now skip the
+  refresh path entirely.
+- **Cloud-only endpoints are no longer called**: subscription status, credits
+  summary, today's credits, learning statistics and profile practice stats
+  return local values instead of hitting services this build cannot reach.
+- **The developer contact sheet rendered blank rows** for unconfigured WeChat
+  and Mixin ids; those rows are omitted now.
+
+## [1.0.1] - 2026-11-06
+
+### Fixed
+
+- Local-mode 401 refresh loop; cloud providers short-circuited.
+
+## [1.0.0] - 2026-11-06
+
+### Added
+
+- First Android release of this fork: sign-in gate removed (on-device profile),
+  every AI modality defaults to BYOK, update channel reads this repository's
+  `latest.json` and installs through `ota_update`.
+
 ## [0.10.3] - 2026-10-29
 
 ### Fixed

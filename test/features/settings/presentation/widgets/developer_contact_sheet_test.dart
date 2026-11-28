@@ -69,7 +69,7 @@ void main() {
 
   testWidgets(
     'tapping the "Contact the developer" row opens a bottom sheet listing '
-    'Email, WeChat, and Mixin',
+    'the configured contact channels',
     (tester) async {
       await tester.pumpWidget(_harness(db: db));
       await tester.pumpAndSettle();
@@ -84,11 +84,17 @@ void main() {
 
       expect(find.byType(PaddedSheetDragHandle), findsOneWidget);
       expect(find.text(l10n.settingsAboutContactEmailLabel), findsOneWidget);
-      expect(find.text(l10n.settingsAboutContactWeChatLabel), findsOneWidget);
-      expect(find.text(l10n.settingsAboutContactMixinLabel), findsOneWidget);
       expect(find.text(kDeveloperContactEmail), findsOneWidget);
-      expect(find.text(kDeveloperContactWeChatId), findsOneWidget);
-      expect(find.text(kDeveloperContactMixinId), findsOneWidget);
+      // A channel with no configured id is omitted instead of rendering a
+      // blank row that copies an empty string.
+      expect(
+        find.text(l10n.settingsAboutContactWeChatLabel),
+        kDeveloperContactWeChatId.isEmpty ? findsNothing : findsOneWidget,
+      );
+      expect(
+        find.text(l10n.settingsAboutContactMixinLabel),
+        kDeveloperContactMixinId.isEmpty ? findsNothing : findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     },
   );
@@ -126,6 +132,8 @@ void main() {
   testWidgets(
     'tapping the WeChat row inside the sheet copies the id and shows a '
     'success notice',
+    // This build configures no WeChat id, so the row is omitted entirely.
+    skip: kDeveloperContactWeChatId.isEmpty,
     (tester) async {
       await tester.pumpWidget(_harness(db: db));
       await tester.pumpAndSettle();
@@ -156,6 +164,8 @@ void main() {
   testWidgets(
     'tapping the Mixin row inside the sheet copies the id and shows a '
     'success notice',
+    // This build configures no Mixin id, so the row is omitted entirely.
+    skip: kDeveloperContactMixinId.isEmpty,
     (tester) async {
       await tester.pumpWidget(_harness(db: db));
       await tester.pumpAndSettle();

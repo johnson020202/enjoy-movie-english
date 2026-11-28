@@ -8,8 +8,8 @@
 /// compile time. In the test runner it is unset, which means every test
 /// here exercises the platform-fallback branch:
 ///
-/// * `TargetPlatform.iOS` and `TargetPlatform.android` → `store`
-/// * every other platform (macOS, Windows, Linux, Fuchsia) → `direct`
+/// This fork is a sideload-only Android distribution, so the fallback returns
+/// `direct` on every platform (see `resolveDistributionChannel`).
 ///
 /// [isDirectDistributionChannel] is a thin getter over [resolveDistributionChannel];
 /// the tests pin that derivation as a separate contract.
@@ -43,14 +43,14 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     });
 
-    test('iOS falls back to store', () {
+    test('iOS falls back to direct (sideload-only fork)', () {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-      expect(resolveDistributionChannel(), DistributionChannel.store);
+      expect(resolveDistributionChannel(), DistributionChannel.direct);
     });
 
-    test('Android falls back to store', () {
+    test('Android falls back to direct (sideload-only fork)', () {
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
-      expect(resolveDistributionChannel(), DistributionChannel.store);
+      expect(resolveDistributionChannel(), DistributionChannel.direct);
     });
 
     test('macOS falls back to direct', () {
@@ -88,14 +88,14 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     });
 
-    test('is false on iOS', () {
+    test('is true on iOS (sideload-only fork)', () {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-      expect(isDirectDistributionChannel, isFalse);
+      expect(isDirectDistributionChannel, isTrue);
     });
 
-    test('is false on Android', () {
+    test('is true on Android (sideload-only fork)', () {
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
-      expect(isDirectDistributionChannel, isFalse);
+      expect(isDirectDistributionChannel, isTrue);
     });
 
     test('is true on Windows', () {

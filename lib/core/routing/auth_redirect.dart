@@ -1,6 +1,7 @@
 /// Pure auth-gate redirect rules for [GoRouter] (login-only app access).
 library;
 
+import 'package:enjoy_player/core/riverpod/async_value_x.dart';
 import 'package:enjoy_player/features/auth/domain/auth_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -93,8 +94,19 @@ String? resolveAuthRedirect({
   required String matchedLocation,
   required AsyncValue<AuthState> auth,
 }) {
-  // Local-only build: every screen is reachable without an Enjoy account.
-  // The sign-in routes stay registered so an optional account can still be
-  // linked, but nothing is gated behind it.
-  return null;
+  if (isSignInAllowlisted(matchedLocation)) {
+    if (auth.isLoading || auth.hasError) return null;
+    if (isAuthenticated(auth.valueOrNull)) return '/';
+    return null;
+  }
+
+  if (auth.isLoading) return null;
+
+  if (auth.hasError) {
+    return buildSignInRedirect(matchedLocation);
+  }
+
+  if (isAuthenticated(auth.valueOrNull)) return null;
+
+  return buildSignInRedirect(matchedLocation);
 }

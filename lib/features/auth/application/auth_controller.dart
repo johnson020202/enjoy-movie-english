@@ -13,6 +13,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:enjoy_player/core/errors/app_failure.dart';
 import 'package:enjoy_player/core/logging/log.dart';
+import 'package:enjoy_player/core/release/app_variant.dart';
 import 'package:enjoy_player/core/platform/linux_url_scheme_handler.dart';
 import 'package:enjoy_player/core/riverpod/async_value_x.dart';
 import 'package:enjoy_player/features/auth/data/apple_sign_in_service.dart';
@@ -21,6 +22,7 @@ import 'package:enjoy_player/features/auth/data/google_sign_in_service.dart';
 import 'package:enjoy_player/features/auth/domain/auth_callback.dart';
 import 'package:enjoy_player/features/auth/domain/auth_platform_support.dart';
 import 'package:enjoy_player/features/auth/domain/auth_state.dart';
+import 'package:enjoy_player/features/auth/domain/local_profile.dart';
 import 'package:enjoy_player/features/auth/domain/pkce.dart';
 import 'package:enjoy_player/features/auth/domain/update_profile_request.dart';
 
@@ -48,6 +50,15 @@ class AuthCtrl extends _$AuthCtrl {
         'auth: loadInitialAuthState done in ${sw.elapsedMilliseconds}ms '
         '(${state.runtimeType})',
       );
+      // Local-only build: there is no account server, so there is never a
+      // stored session to restore. Inject the on-device profile here — not in
+      // the repository — so the repository keeps upstream's exact behavior
+      // while every screen still gets a signed-in identity to key its library
+      // and preferences off.
+      if (kLocalOnlyBuild && state is AuthSignedOut) {
+        _log.info('auth: local-only build — using on-device profile');
+        return localProfileState();
+      }
       return state;
     } catch (e, st) {
       _log.warning(

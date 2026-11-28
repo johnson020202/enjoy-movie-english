@@ -58,24 +58,29 @@ Future<void> showDeveloperContactSheet(BuildContext context) {
                   ),
                 ),
               ),
-              _ContactCopyRow(
-                icon: EnjoyIcons.mail,
-                label: l10n.settingsAboutContactEmailLabel,
-                value: kDeveloperContactEmail,
-                successMessage: l10n.settingsAboutContactCopiedEmail,
-              ),
-              _ContactCopyRow(
-                icon: EnjoyIcons.chat,
-                label: l10n.settingsAboutContactWeChatLabel,
-                value: kDeveloperContactWeChatId,
-                successMessage: l10n.settingsAboutContactCopiedWeChat,
-              ),
-              _ContactCopyRow(
-                icon: EnjoyIcons.tag,
-                label: l10n.settingsAboutContactMixinLabel,
-                value: kDeveloperContactMixinId,
-                successMessage: l10n.settingsAboutContactCopiedMixin,
-              ),
+              // A channel with no configured id would render as a blank row
+              // that copies nothing, so only list the ones that exist.
+              if (kDeveloperContactEmail.isNotEmpty)
+                _ContactCopyRow(
+                  icon: EnjoyIcons.mail,
+                  label: l10n.settingsAboutContactEmailLabel,
+                  value: kDeveloperContactEmail,
+                  successMessage: l10n.settingsAboutContactCopiedEmail,
+                ),
+              if (kDeveloperContactWeChatId.isNotEmpty)
+                _ContactCopyRow(
+                  icon: EnjoyIcons.chat,
+                  label: l10n.settingsAboutContactWeChatLabel,
+                  value: kDeveloperContactWeChatId,
+                  successMessage: l10n.settingsAboutContactCopiedWeChat,
+                ),
+              if (kDeveloperContactMixinId.isNotEmpty)
+                _ContactCopyRow(
+                  icon: EnjoyIcons.tag,
+                  label: l10n.settingsAboutContactMixinLabel,
+                  value: kDeveloperContactMixinId,
+                  successMessage: l10n.settingsAboutContactCopiedMixin,
+                ),
             ],
           ),
         ),

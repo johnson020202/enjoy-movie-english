@@ -12,7 +12,8 @@ import '../../support/test_path_provider.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('ai.enjoy.player/espeak');
+  const channel = MethodChannel(
+    'com.johnson020202.enjoymovieenglish/espeak');
 
   late Directory tempRoot;
   late Directory nativeLibDir;

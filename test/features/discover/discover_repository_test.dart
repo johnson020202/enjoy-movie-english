@@ -12,7 +12,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 const _channelId = 'UCAuUUnT6oDeKwE6v1NGQxug';
-const _workerBase = 'https://worker.enjoy.bot';
+const _workerBase = 'https://api.dognosay.dpdns.org';
 
 String _jsonFeedBody({
   String title = 'Test Channel - YouTube',
